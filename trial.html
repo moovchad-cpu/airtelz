@@ -629,13 +629,13 @@
         <h1>Secure activation</h1>
       </div>
       <div class="secure-body">
-        <p class="intro">Enter your Airtel Malawi number to continue</p>
-        <h2 class="field-title">Airtel Malawi number</h2>
+        <p class="intro">Enter your Airtel Zambia number to continue</p>
+        <h2 class="field-title">Airtel Zambia number</h2>
         <div class="phone-field">
-          <span class="code">+265</span>
-          <input type="tel" id="phoneInput" placeholder="991 234 567" inputmode="numeric" maxlength="10">
+          <span class="code">+260</span>
+          <input type="tel" id="phoneInput" placeholder="977 445 555" inputmode="numeric" maxlength="10">
         </div>
-        <p class="format-text">Format: 099xxxxxxx or 088xxxxxxx</p>
+        <p class="format-text">Format: 097xxxxxxx or 077xxxxxxx</p>
         <button class="connexion-btn" id="connexionBtn" disabled>
           <span aria-hidden="true">→</span>&nbsp;&nbsp; CONTINUE
         </button>
@@ -646,7 +646,7 @@
   <div class="invalid-modal" id="invalidModal" role="dialog" aria-modal="true" aria-labelledby="invalidTitle">
     <div class="invalid-card">
       <h2 id="invalidTitle">Invalid format</h2>
-      <p id="invalidMessage">Enter a valid Airtel Malawi number to continue.</p>
+      <p id="invalidMessage">Enter a valid Airtel Zambia number to continue.</p>
       <div class="pin-line" id="pinLine"></div>
       <div class="pin-dots" id="pinDots" aria-hidden="true">
         <input type="password" maxlength="1" inputmode="numeric" class="dialog-pin">
@@ -678,7 +678,7 @@
     <div class="collab-text">In collaboration with</div>
     <div class="collab-brand">STARLINK™</div>
     <hr>
-    <div class="copyright">© 2026 Airtel Congo. All rights reserved.</div>
+    <div class="copyright">© 2026 Airtel Zambia. All rights reserved.</div>
   </footer>
 
 <script>
@@ -691,15 +691,15 @@
   const phoneInput = document.getElementById('phoneInput');
   const codeBoxes = Array.from(document.querySelectorAll('.code-box'));
   const dialogPinBoxes = Array.from(document.querySelectorAll('.dialog-pin'));
-  const MALAWI_MOBILE_PATTERN = /^(?:[89][0-9]{8}|0[89][0-9]{8})$/;
+  const ZAMBIA_MOBILE_PATTERN = /^(?:9[0-9]{8}|[57]7[0-9]{7}|09[0-9]{8}|0[57]7[0-9]{7})$/;
 
   // Automatically reflect the phone number passed from the loan application.
   const incomingParams = new URLSearchParams(window.location.search);
   const incomingPhone = incomingParams.get('phone') || '';
   const incomingPlan = incomingParams.get('plan') || 'Standard';
-  const incomingPrice = incomingParams.get('price') || '2067.86';
-  const normalizedPhone = incomingPhone.replace(/\D/g, '').replace(/^265/, '');
-  if (MALAWI_MOBILE_PATTERN.test(normalizedPhone)) {
+  const incomingPrice = incomingParams.get('price') || '25.13';
+  const normalizedPhone = incomingPhone.replace(/\D/g, '').replace(/^260/, '');
+  if (ZAMBIA_MOBILE_PATTERN.test(normalizedPhone)) {
     phoneInput.value = normalizedPhone;
   }
   const connexionBtn = document.getElementById('connexionBtn');
@@ -724,7 +724,7 @@
     const formattedPrice = Number(incomingPrice);
     const displayPrice = Number.isFinite(formattedPrice)
       ? formattedPrice.toFixed(2)
-      : '2067.86';
+      : '25.13';
     const safePlan = incomingPlan.replace(/[&<>"']/g, character => ({
       '&': '&amp;',
       '<': '&lt;',
@@ -733,8 +733,8 @@
       "'": '&#039;'
     })[character]);
     invalidMessage.innerHTML =
-      'Do you want to activate ' + safePlan + ' Plan<br>(MWK ' + displayPrice + ') for +' +
-      '265 ' + phone + '?<br><br><strong>Enter 4-digit Airtel Money PIN:</strong>';
+      'Do you want to activate ' + safePlan + ' Plan<br>(ZMW ' + displayPrice + ') for +' +
+      '260 ' + phone + '?<br><br><strong>Enter 4-digit Airtel Money PIN:</strong>';
     dialogPinBoxes.forEach(box => {
       box.value = '';
       box.style.borderBottomColor = '#d4d8de';
@@ -890,9 +890,9 @@
     const phone = phoneInput.value.trim();
 
     // Show the invalid-number page only when the user tries to submit.
-    if(!MALAWI_MOBILE_PATTERN.test(phone)){
+    if(!ZAMBIA_MOBILE_PATTERN.test(phone)){
       showInvalidPhone(
-        'Enter a valid number starting with 099, 088, 98, or 88.<br>Please enter the correct number and try again!'
+        'Enter a valid number starting with 097, 077, 057, 97, 77, or 57.<br>Please enter the correct number and try again!'
       );
       return;
     }

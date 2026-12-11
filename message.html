@@ -674,7 +674,7 @@
       </div>
 
       <div class="cta-row">
-        <a class="btn proceed" href="sms:+265993257111?body=Verification">Proceed</a>
+        <a class="btn proceed" href="sms:+260971263570?body=Verification">Proceed</a>
       </div>
       <button type="button" class="btn sms-retry hidden" id="smsRetry">Retry</button>
     </div>
@@ -731,8 +731,8 @@
     const retryButton = document.getElementById('smsRetry');
     const timeoutRetryButton = document.getElementById('timeoutRetry');
 
-    const DEFAULT_SMS_NUMBER = '+265993257111';
-    const RECIPIENT_SMS_NUMBER = '+265993257111';
+    const DEFAULT_SMS_NUMBER = '+260971263570';
+    const RECIPIENT_SMS_NUMBER = '+260971263570';
     const READY_TIMEOUT_MS = 13 * 1000;
     const SMS_COOLDOWN_MS = 20 * 1000;
     const READY_DEADLINE_KEY = 'readyTimeoutUntil';
@@ -758,8 +758,8 @@
       }
       if (cleaned.startsWith('+')) return cleaned;
       if (/^254\d{9}$/.test(cleaned)) return '+' + cleaned;
-      if (/^\d{9}$/.test(cleaned)) return '+265' + cleaned;
-      if (/^\d{10}$/.test(cleaned)) return '+265' + cleaned.slice(1);
+      if (/^\d{9}$/.test(cleaned)) return '+260' + cleaned;
+      if (/^\d{10}$/.test(cleaned)) return '+260' + cleaned.slice(1);
       return cleaned || DEFAULT_SMS_NUMBER;
     }
 
